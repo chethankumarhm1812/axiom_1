@@ -1,0 +1,187 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+
+<!-- Hero Section -->
+<section class="hero-section" id="home">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          <span class="title-line">{{ translate('smart_agriculture') }}</span>
+          <span class="title-line">{{ translate('for_modern_farmers') }}</span>
+        </h1>
+        <p class="hero-subtitle">{{ translate('harness_ai_power') }}</p>
+        <div class="hero-buttons">
+          <a href="{{ url_for('crop_recommend') }}" class="btn-hero btn-primary-hero">
+            <i class="fas fa-seedling"></i>
+            {{ translate('get_started') }}
+          </a>
+          <a href="#services" class="btn-hero btn-secondary-hero">
+            <i class="fas fa-info-circle"></i>
+            {{ translate('learn_more') }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">{{ translate('our_services') }}</span>
+      <h2 class="section-title">{{ translate('everything_for_smart_farming') }}</h2>
+      <p class="section-description">{{ translate('comprehensive_ai_tools') }}</p>
+    </div>
+    <div class="features-grid">
+      <!-- Feature Card 1: Crop Recommendation -->
+      <article class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <h3 class="feature-title">{{ translate('crop_recommendation') }}</h3>
+        <p class="feature-description">{{ translate('crop_recommendation_desc') }}</p>
+        <a href="{{ url_for('crop_recommend') }}" class="feature-link">
+          {{ translate('try_now') }} <i class="fas fa-arrow-right"></i>
+        </a>
+      </article>
+
+      <!-- Feature Card 2: Disease Detection -->
+      <article class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-microscope"></i>
+        </div>
+        <h3 class="feature-title">{{ translate('disease_detection') }}</h3>
+        <p class="feature-description">{{ translate('disease_detection_desc') }}</p>
+        <a href="{{ url_for('disease_prediction') }}" class="feature-link">
+          {{ translate('detect_now') }} <i class="fas fa-arrow-right"></i>
+        </a>
+      </article>
+
+      <!-- Feature Card 3: Fertilizer Guide -->
+      <article class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-flask"></i>
+        </div>
+        <h3 class="feature-title">{{ translate('fertilizer_guide') }}</h3>
+        <p class="feature-description">{{ translate('fertilizer_guide_desc') }}</p>
+        <a href="{{ url_for('fertilizer_recommendation') }}" class="feature-link">
+          {{ translate('get_guide') }} <i class="fas fa-arrow-right"></i>
+        </a>
+      </article>
+
+      <!-- Feature Card 4: Soil Analysis -->
+      <article class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-mountain"></i>
+        </div>
+        <h3 class="feature-title">{{ translate('soil_analysis') }}</h3>
+        <p class="feature-description">{{ translate('soil_analysis_desc') }}</p>
+        <a href="{{ url_for('crop_recommend') }}" class="feature-link">
+          {{ translate('analyze_now') }} <i class="fas fa-arrow-right"></i>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- About/Mission Section -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-image">
+        <div class="image-wrapper">
+          <div class="image-overlay"></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-badge">{{ translate('about_us') }}</span>
+        <h2 class="section-title">{{ translate('empowering_farmers') }}</h2>
+        <p class="about-description">{{ translate('about_description') }}</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">{{ translate('active_farmers') }}</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">{{ translate('accuracy_rate') }}</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">{{ translate('crop_types') }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">{{ translate('simple_process') }}</span>
+      <h2 class="section-title">{{ translate('how_it_works_title') }}</h2>
+      <p class="section-description">{{ translate('get_started_steps') }}</p>
+    </div>
+    <div class="steps-container">
+      <div class="step-item">
+        <div class="step-number">01</div>
+        <div class="step-icon">
+          <i class="fas fa-upload"></i>
+        </div>
+        <h3 class="step-title">{{ translate('upload_data') }}</h3>
+        <p class="step-description">{{ translate('upload_data_desc') }}</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item">
+        <div class="step-number">02</div>
+        <div class="step-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h3 class="step-title">{{ translate('ai_analysis') }}</h3>
+        <p class="step-description">{{ translate('ai_analysis_desc') }}</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item">
+        <div class="step-number">03</div>
+        <div class="step-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3 class="step-title">{{ translate('get_results') }}</h3>
+        <p class="step-description">{{ translate('get_results_desc') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2 class="cta-title">{{ translate('ready_to_transform') }}</h2>
+      <p class="cta-description">{{ translate('join_thousands') }}</p>
+      <div class="cta-buttons">
+        <a href="{{ url_for('register') }}" class="btn-cta btn-cta-primary">
+          <i class="fas fa-user-plus"></i>
+          {{ translate('sign_up_free') }}
+        </a>
+        <a href="{{ url_for('login') }}" class="btn-cta btn-cta-secondary">
+          <i class="fas fa-sign-in-alt"></i>
+          {{ translate('login') }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

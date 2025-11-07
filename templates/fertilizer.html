@@ -1,0 +1,204 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-content">
+      <span class="page-badge">
+        <i class="fas fa-flask"></i>
+        {{ translate('fertilizer_recommendation') }}
+      </span>
+      <h1 class="page-title">{{ translate('get_expert_recommendations') }}</h1>
+      <p class="page-description">{{ translate('enter_crop_details') }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Fertilizer Form Section -->
+<section class="upload-section">
+  <div class="container">
+    <div class="upload-wrapper">
+      <div class="upload-card">
+        <div class="upload-header">
+          <div class="upload-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h2 class="upload-title">{{ translate('enter_crop_soil_info') }}</h2>
+          <p class="upload-subtitle">{{ translate('select_crop_soil_water') }}</p>
+        </div>
+        
+        <form method="POST" action="{{ url_for('fert_recommend') }}" class="upload-form">
+          <div class="form-group-modern">
+            <label for="cropname" class="form-label-modern">
+              <i class="fas fa-leaf"></i>
+              {{ translate('crop_to_grow') }}
+            </label>
+            <select name="cropname" id="cropname" class="agri-input" required>
+              <option value="">{{ translate('select_a_crop') }}</option>
+              <option value="rice">Rice</option>
+              <option value="maize">Maize</option>
+              <option value="chickpea">Chickpea</option>
+              <option value="kidneybeans">Kidney Beans</option>
+              <option value="pigeonpeas">Pigeon Peas</option>
+              <option value="mothbeans">Moth Beans</option>
+              <option value="mungbean">Mung Bean</option>
+              <option value="blackgram">Black Gram</option>
+              <option value="lentil">Lentil</option>
+              <option value="pomegranate">Pomegranate</option>
+              <option value="banana">Banana</option>
+              <option value="mango">Mango</option>
+              <option value="grapes">Grapes</option>
+              <option value="watermelon">Watermelon</option>
+              <option value="muskmelon">Muskmelon</option>
+              <option value="apple">Apple</option>
+              <option value="orange">Orange</option>
+              <option value="papaya">Papaya</option>
+              <option value="coconut">Coconut</option>
+              <option value="wheat">Wheat</option>
+              <option value="cotton">Cotton</option>
+              <option value="sugarcane">Sugarcane</option>
+              <option value="potato">Potato</option>
+              <option value="tomato">Tomato</option>
+            </select>
+          </div>
+          
+          <div class="form-group-modern">
+            <label for="soil_type" class="form-label-modern">
+              <i class="fas fa-mountain"></i>
+              {{ translate('type_of_soil') }}
+            </label>
+            <select name="soil_type" id="soil_type" class="agri-input" required>
+              <option value="">{{ translate('select_soil_type') }}</option>
+              <option value="alluvial">Alluvial Soil</option>
+              <option value="black">Black Soil</option>
+              <option value="red">Red Soil</option>
+              <option value="clay">Clay Soil</option>
+              <option value="sandy">Sandy Soil</option>
+              <option value="loamy">Loamy Soil</option>
+              <option value="silt">Silt Soil</option>
+            </select>
+            <small class="form-hint">Select the type of soil in your field</small>
+          </div>
+          
+          <div class="form-group-modern">
+            <label for="water_availability" class="form-label-modern">
+              <i class="fas fa-tint"></i>
+              {{ translate('water_availability') }}
+            </label>
+            <input 
+              type="number" 
+              name="water_availability" 
+              id="water_availability" 
+              class="agri-input" 
+              placeholder="{{ translate('enter_water_availability') }}"
+              min="0" 
+              max="100" 
+              required
+            />
+            <small class="form-hint">{{ translate('enter_water_hint') }}</small>
+          </div>
+          
+          <button type="submit" class="btn-submit-modern btn-agri">
+            <i class="fas fa-search"></i>
+            <span>{{ translate('get_recommendations') }}</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+      
+      <!-- Info Card -->
+      <div class="info-card">
+        <h3 class="info-title">
+          <i class="fas fa-lightbulb"></i>
+          {{ translate('how_it_works') }}
+        </h3>
+        <ul class="info-list">
+          <li class="info-item">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ translate('select_crop_type') }}</span>
+          </li>
+          <li class="info-item">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ translate('select_soil_field') }}</span>
+          </li>
+          <li class="info-item">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ translate('enter_water_percentage') }}</span>
+          </li>
+          <li class="info-item">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ translate('system_analyzes') }}</span>
+          </li>
+          <li class="info-item">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ translate('receive_recommendations') }}</span>
+          </li>
+        </ul>
+        
+        <div class="info-tips">
+          <h4 class="tips-title">
+            <i class="fas fa-star"></i>
+            {{ translate('understanding_inputs') }}
+          </h4>
+          <ul class="tips-list">
+            <li><strong>{{ translate('soil_type') }}:</strong> {{ translate('soil_type_explanation') }}</li>
+            <li><strong>{{ translate('water_availability') }}:</strong> {{ translate('water_availability_explanation') }}</li>
+            <li><strong>{{ translate('crop_to_grow') }}:</strong> {{ translate('crop_selection_explanation') }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="features-preview">
+  <div class="container">
+    <div class="features-preview-grid">
+      <div class="preview-item">
+        <i class="fas fa-chart-line"></i>
+        <h3>{{ translate('optimized_growth') }}</h3>
+        <p>{{ translate('right_nutrients') }}</p>
+      </div>
+      <div class="preview-item">
+        <i class="fas fa-dollar-sign"></i>
+        <h3>{{ translate('cost_effective') }}</h3>
+        <p>{{ translate('avoid_over_fertilization') }}</p>
+      </div>
+      <div class="preview-item">
+        <i class="fas fa-leaf"></i>
+        <h3>{{ translate('healthy_crops') }}</h3>
+        <p>{{ translate('optimal_nutrient_balance') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.form-row-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: rgba(107, 142, 35, 0.7);
+  font-style: italic;
+}
+
+.upload-form select.agri-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b8e23' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 3rem;
+}
+</style>
+
+{% endblock %}
+
